@@ -36,5 +36,33 @@ services:
       db:
         condition: service_healthy
 
+  api:
+    build: ./api
+    container_name: prueba-upc-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://prueba:prueba123@db:5432/productos_upc
+      PORT: "3000"
+      CSV_PATH: /data/productos.csv
+    volumes:
+      - ./data:/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health').then((response)=>process.exit(response.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
 volumes:
   pgdata:

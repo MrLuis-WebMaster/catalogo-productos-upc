@@ -7,14 +7,14 @@ Aplicación para cargar el archivo de productos y consultarlo o mantenerlo segú
 Requisitos: Node.js 22, npm y Docker.
 
 ```bash
-docker compose up -d
+docker compose up -d --build
 cd api
 npm install
 npx prisma generate
-npx prisma migrate dev
 npm run load
-npm run start:dev
 ```
+
+`docker compose up -d --build` levanta Postgres y la API. El healthcheck del servicio `api` llama a `GET /health` dentro del contenedor. La migración corre al arrancar ese servicio. No ejecutes `npm run start:dev` mientras el contenedor ocupe el puerto 3000.
 
 `generated/` no se versiona. `prisma generate` crea el cliente antes de migrar o cargar.
 
