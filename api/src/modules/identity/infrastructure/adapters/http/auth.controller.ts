@@ -1,5 +1,5 @@
 import { Controller, Get, Headers, Query } from "@nestjs/common";
-import { SignIn } from "../application/sign-in";
+import { SignIn } from "../../../application/use-cases/sign-in";
 
 @Controller("auth")
 export class AuthController {

@@ -1,15 +1,13 @@
 import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, UseGuards } from "@nestjs/common";
 import { IsNotEmpty, IsString } from "class-validator";
-import {
-  CreateProduct,
-  DeleteProduct,
-  GetProduct,
-  ListCategories,
-  ListProducts,
-  ListSubcategories,
-  UpdateProduct,
-} from "../application/products";
-import type { ProductInput } from "../domain/product-rules";
+import { CreateProduct } from "../../../application/use-cases/create-product";
+import { DeleteProduct } from "../../../application/use-cases/delete-product";
+import { GetProduct } from "../../../application/use-cases/get-product";
+import { ListCategories } from "../../../application/use-cases/list-categories";
+import { ListProducts } from "../../../application/use-cases/list-products";
+import { ListSubcategories } from "../../../application/use-cases/list-subcategories";
+import { UpdateProduct } from "../../../application/use-cases/update-product";
+import type { ProductInput } from "../../../domain/product-rules";
 import { CatalogAuthGuard } from "./catalog-auth.guard";
 
 class ProductBody implements ProductInput {

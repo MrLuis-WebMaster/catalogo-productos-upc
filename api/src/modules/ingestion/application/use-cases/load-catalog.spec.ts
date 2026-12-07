@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { SEED_ACCOUNTS } from "../../identity/domain/credentials";
-import { parseCatalogCsv, type SourceRow } from "../domain/source-row";
-import { LoadCatalog, type LoadStore } from "./load-catalog";
+import { SEED_ACCOUNTS } from "../../../identity/domain/credentials";
+import { parseCatalogCsv, type SourceRow } from "../../domain/source-row";
+import { LoadCatalog } from "./load-catalog";
+import type { LoadStore } from "../ports/load-store";
 
 class MemoryStore implements LoadStore {
   categories = new Set<string>();
@@ -34,7 +35,7 @@ class MemoryStore implements LoadStore {
 }
 
 describe("LoadCatalog", () => {
-  const rows = parseCatalogCsv(readFileSync(resolve(__dirname, "../../../../../data/productos.csv"), "utf8"));
+  const rows = parseCatalogCsv(readFileSync(resolve(__dirname, "../../../../../../data/productos.csv"), "utf8"));
 
   it("loads the file once and does not duplicate it the second time", async () => {
     const store = new MemoryStore();

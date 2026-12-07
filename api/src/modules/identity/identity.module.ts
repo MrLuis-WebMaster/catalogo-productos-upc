@@ -1,8 +1,8 @@
 import { Module } from "@nestjs/common";
-import { SignIn } from "./application/sign-in";
-import { AuthController } from "./infrastructure/auth.controller";
-import { JwtTokenIssuer } from "./infrastructure/jwt-token.issuer";
-import { PrismaAccountStore } from "./infrastructure/prisma-account.store";
+import { SignIn } from "./application/use-cases/sign-in";
+import { AuthController } from "./infrastructure/adapters/http/auth.controller";
+import { PrismaAccountStore } from "./infrastructure/adapters/persistence/prisma-account.store";
+import { JwtTokenIssuer } from "./infrastructure/adapters/tokens/jwt-token.issuer";
 
 @Module({
   controllers: [AuthController],

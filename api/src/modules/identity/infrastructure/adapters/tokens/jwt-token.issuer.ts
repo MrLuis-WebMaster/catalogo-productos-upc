@@ -1,7 +1,7 @@
 import { Injectable } from "@nestjs/common";
 import { sign } from "jsonwebtoken";
-import type { Account } from "../domain/credentials";
-import type { TokenIssuer } from "../application/sign-in";
+import type { TokenIssuer } from "../../../application/ports/token-issuer";
+import type { Account } from "../../../domain/credentials";
 
 @Injectable()
 export class JwtTokenIssuer implements TokenIssuer {

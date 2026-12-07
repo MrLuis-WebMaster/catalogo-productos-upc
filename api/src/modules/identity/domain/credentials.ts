@@ -1,10 +1,11 @@
 import { DomainError } from "../../../shared/domain-error";
+import { Role } from "../../../shared/role";
 
 export type Account = {
   id: number;
   email: string;
   password: string;
-  role: string;
+  role: Role;
 };
 
 export function assertCanSignIn(account: Account | null, password: string): Account {
@@ -18,6 +19,6 @@ export function assertCanSignIn(account: Account | null, password: string): Acco
 }
 
 export const SEED_ACCOUNTS: Account[] = [
-  { id: 0, email: "admin@prueba.local", password: "Admin123!", role: "admin" },
-  { id: 0, email: "manager@prueba.local", password: "Manager123!", role: "manager" },
+  { id: 0, email: "admin@prueba.local", password: "Admin123!", role: Role.admin },
+  { id: 0, email: "manager@prueba.local", password: "Manager123!", role: Role.manager },
 ];

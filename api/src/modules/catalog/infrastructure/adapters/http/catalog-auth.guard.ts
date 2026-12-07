@@ -1,6 +1,7 @@
 import { CanActivate, ExecutionContext, Injectable } from "@nestjs/common";
 import { verify } from "jsonwebtoken";
-import { DomainError } from "../../../shared/domain-error";
+import { DomainError } from "../../../../../shared/domain-error";
+import { canMaintainCatalog } from "../../../../../shared/role";
 
 type Payload = { sub: string; role: string };
 
@@ -20,7 +21,7 @@ export class CatalogAuthGuard implements CanActivate {
     }
     try {
       const payload = verify(token, secret, { algorithms: ["HS256"] }) as Payload;
-      if (write && payload.role !== "admin") {
+      if (write && !canMaintainCatalog(payload.role)) {
         throw new DomainError("No autorizado para modificar el catálogo", "FORBIDDEN");
       }
       request.user = payload;

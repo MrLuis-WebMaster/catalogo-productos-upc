@@ -1,7 +1,8 @@
 import { Injectable } from "@nestjs/common";
-import { PrismaService } from "../../../shared/prisma.service";
-import type { AccountStore } from "../application/sign-in";
-import type { Account } from "../domain/credentials";
+import { PrismaService } from "../../../../../shared/prisma.service";
+import type { AccountStore } from "../../../application/ports/account-store";
+import type { Account } from "../../../domain/credentials";
+import { roleFrom } from "../../../../../shared/role";
 
 @Injectable()
 export class PrismaAccountStore implements AccountStore {
@@ -12,6 +13,6 @@ export class PrismaAccountStore implements AccountStore {
     if (!user) {
       return null;
     }
-    return { id: user.id, email: user.email, password: user.password, role: user.role };
+    return { id: user.id, email: user.email, password: user.password, role: roleFrom(user.role) };
   }
 }

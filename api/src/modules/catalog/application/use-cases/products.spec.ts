@@ -1,5 +1,7 @@
-import { CreateProduct, type CategoryStore, type ProductStore, type ProductView } from "./products";
-import type { ProductInput } from "../domain/product-rules";
+import { CreateProduct } from "./create-product";
+import type { CategoryStore } from "../ports/category-store";
+import type { ProductStore, ProductView } from "../ports/product-store";
+import type { ProductInput } from "../../domain/product-rules";
 
 const input: ProductInput = {
   upcCode: "123456789012",

@@ -1,13 +1,7 @@
-import { DomainError } from "../../../shared/domain-error";
-import { assertCanSignIn, type Account } from "../domain/credentials";
-
-export interface AccountStore {
-  findByEmail(email: string): Promise<Account | null>;
-}
-
-export interface TokenIssuer {
-  sign(account: Account, secret: string): string;
-}
+import { DomainError } from "../../../../shared/domain-error";
+import { assertCanSignIn } from "../../domain/credentials";
+import type { AccountStore } from "../ports/account-store";
+import type { TokenIssuer } from "../ports/token-issuer";
 
 export class SignIn {
   constructor(

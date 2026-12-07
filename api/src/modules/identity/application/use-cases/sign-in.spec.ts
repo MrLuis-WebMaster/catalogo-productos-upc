@@ -1,5 +1,5 @@
 import { decode, sign } from "jsonwebtoken";
-import type { Account } from "../domain/credentials";
+import type { Account } from "../../domain/credentials";
 import { SignIn } from "./sign-in";
 
 const admin: Account = { id: 1, email: "admin@prueba.local", password: "Admin123!", role: "admin" };

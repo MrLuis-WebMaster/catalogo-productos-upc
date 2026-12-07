@@ -1,16 +1,15 @@
 import { Module } from "@nestjs/common";
-import {
-  CreateProduct,
-  DeleteProduct,
-  GetProduct,
-  ListCategories,
-  ListProducts,
-  ListSubcategories,
-  UpdateProduct,
-} from "./application/products";
-import { CatalogAuthGuard } from "./infrastructure/catalog-auth.guard";
-import { CatalogController } from "./infrastructure/catalog.controller";
-import { PrismaCategoryStore, PrismaProductStore } from "./infrastructure/prisma-catalog.store";
+import { CreateProduct } from "./application/use-cases/create-product";
+import { DeleteProduct } from "./application/use-cases/delete-product";
+import { GetProduct } from "./application/use-cases/get-product";
+import { ListCategories } from "./application/use-cases/list-categories";
+import { ListProducts } from "./application/use-cases/list-products";
+import { ListSubcategories } from "./application/use-cases/list-subcategories";
+import { UpdateProduct } from "./application/use-cases/update-product";
+import { CatalogAuthGuard } from "./infrastructure/adapters/http/catalog-auth.guard";
+import { CatalogController } from "./infrastructure/adapters/http/catalog.controller";
+import { PrismaCategoryStore } from "./infrastructure/adapters/persistence/prisma-category.store";
+import { PrismaProductStore } from "./infrastructure/adapters/persistence/prisma-product.store";
 
 @Module({
   controllers: [CatalogController],
