@@ -1,0 +1,60 @@
+:root {
+  --canvas: #f8fafc;
+  --ink: #0f172a;
+  --ink-soft: #334155;
+  --surface: #ffffff;
+  --line: #e2e8f0;
+  --accent: #115e59;
+  --accent-hover: #0f4f4b;
+  --accent-ink: #ffffff;
+  --quiet-hover: #f1f5f9;
+  --danger: #be123c;
+  --danger-hover: #9f1239;
+  --danger-ink: #ffffff;
+  --danger-soft: #fff1f2;
+  --status-soft: #f0fdfa;
+  --status-ink: #115e59;
+  --focus: #115e59;
+  --selection: #99f6e4;
+  --shade: rgba(15, 23, 42, 0.4);
+}
+
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  caret-color: var(--accent);
+}
+
+::selection {
+  background: var(--selection);
+  color: var(--ink);
+}
+
+* {
+  scrollbar-color: var(--accent) var(--canvas);
+}
+
+@keyframes catalog-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @keyframes catalog-rise {
+    from {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

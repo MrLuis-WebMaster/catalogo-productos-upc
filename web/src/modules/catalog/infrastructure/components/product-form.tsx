@@ -9,6 +9,7 @@ export function ProductForm({
   categories,
   subOptions,
   form,
+  busy,
   onSubmit,
   onClose,
 }: {
@@ -16,11 +17,14 @@ export function ProductForm({
   categories: { code: string }[];
   subOptions: { code: string }[];
   form: UseFormReturn<ProductDraft>;
+  busy: boolean;
   onSubmit: (values: ProductDraft) => Promise<void>;
   onClose: () => void;
 }) {
+  const categoryCode = form.watch("categoryCode");
+
   return (
-    <Dialog title={editing ? "Editar producto" : "Nuevo producto"}>
+    <Dialog title={editing ? "Editar producto" : "Nuevo producto"} onClose={onClose}>
       <form className="flex flex-col gap-3" onSubmit={form.handleSubmit(onSubmit)}>
         <Field label="Descripción" {...form.register("upcDescription")} />
         <Field
@@ -38,22 +42,32 @@ export function ProductForm({
         >
           <option value="">Selecciona</option>
           {categories.map((category) => (
-            <option key={category.code} value={category.code}>{category.code}</option>
+            <option key={category.code} value={category.code}>
+              {category.code}
+            </option>
           ))}
         </SelectField>
         <SelectField
           label="Subcategoría"
           {...form.register("subCategoryCode", { required: "subCategoryCode es obligatorio" })}
           error={form.formState.errors.subCategoryCode?.message}
+          hint={categoryCode ? undefined : "Elige primero la categoría."}
+          disabled={!categoryCode || busy}
         >
           <option value="">Selecciona</option>
           {subOptions.map((item) => (
-            <option key={item.code} value={item.code}>{item.code}</option>
+            <option key={item.code} value={item.code}>
+              {item.code}
+            </option>
           ))}
         </SelectField>
-        <div className="flex gap-2">
-          <Button type="submit">Guardar</Button>
-          <Button tone="quiet" type="button" onClick={onClose}>Cancelar</Button>
+        <div className="mt-2 flex flex-wrap gap-2">
+          <Button type="submit" disabled={busy}>
+            {busy ? "Guardando…" : "Guardar"}
+          </Button>
+          <Button tone="quiet" type="button" onClick={onClose} disabled={busy}>
+            Cancelar
+          </Button>
         </div>
       </form>
     </Dialog>

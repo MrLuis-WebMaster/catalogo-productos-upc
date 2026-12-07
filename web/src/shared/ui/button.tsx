@@ -1,15 +1,19 @@
 export function Button({
   children,
   tone = "primary",
+  className = "",
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & { tone?: "primary" | "quiet" | "danger" }) {
   const tones = {
-    primary: "bg-teal-800 text-white hover:bg-teal-900",
-    quiet: "bg-white text-slate-800 ring-1 ring-slate-300 hover:bg-slate-50",
-    danger: "bg-rose-700 text-white hover:bg-rose-800",
+    primary: "bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]",
+    quiet: "bg-[var(--surface)] text-[var(--ink)] ring-1 ring-[var(--line)] hover:bg-[var(--quiet-hover)]",
+    danger: "bg-[var(--danger)] text-[var(--danger-ink)] hover:bg-[var(--danger-hover)]",
   };
   return (
-    <button className={`rounded-md px-3 py-2 text-sm font-medium ${tones[tone]} disabled:opacity-50`} {...props}>
+    <button
+      className={`inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-[var(--focus)] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 ${tones[tone]} ${className}`}
+      {...props}
+    >
       {children}
     </button>
   );

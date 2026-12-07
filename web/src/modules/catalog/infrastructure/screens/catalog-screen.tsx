@@ -10,21 +10,32 @@ import { useCatalog } from "@/modules/catalog/infrastructure/hooks/use-catalog";
 
 export function CatalogScreen() {
   const catalog = useCatalog();
+  const emptyLabel = catalog.error ? "El listado no está disponible." : "No hay productos en el catálogo.";
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
-      <header className="flex items-center justify-between gap-4">
+    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8" aria-busy={catalog.loading}>
+      <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="text-sm font-medium text-teal-800">Catálogo UPC</p>
-          <h1 className="text-2xl font-semibold text-slate-900">Productos</h1>
+          <h1 className="text-2xl font-semibold text-[var(--ink)]">Productos</h1>
+          {catalog.role ? (
+            <p className="mt-1 text-sm text-[var(--ink-soft)]">
+              {catalog.canMaintain ? "Puedes crear, editar y eliminar productos." : "Puedes consultar el catálogo."}
+            </p>
+          ) : null}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           {catalog.canMaintain ? <Button onClick={catalog.openCreate}>Nuevo producto</Button> : null}
-          <Button tone="quiet" onClick={catalog.signOut}>Cerrar sesión</Button>
+          <Button tone="quiet" onClick={catalog.signOut}>
+            Cerrar sesión
+          </Button>
         </div>
       </header>
       {catalog.error ? <Banner>{catalog.error}</Banner> : null}
-      <ProductTable products={catalog.products} onOpen={catalog.open} />
+      {catalog.notice ? <Banner tone="status">{catalog.notice}</Banner> : null}
+      {catalog.loading ? <Banner tone="status">Cargando productos.</Banner> : null}
+      {catalog.loading ? null : (
+        <ProductTable products={catalog.products} emptyLabel={emptyLabel} onOpen={catalog.open} />
+      )}
       {catalog.selected ? (
         <ProductDetail
           product={catalog.selected}
@@ -40,12 +51,18 @@ export function CatalogScreen() {
           categories={catalog.categories}
           subOptions={catalog.subOptions}
           form={catalog.form}
+          busy={catalog.saving}
           onSubmit={catalog.onSave}
           onClose={catalog.closeForm}
         />
       ) : null}
       {catalog.pendingDelete ? (
-        <DeleteProduct product={catalog.pendingDelete} onConfirm={catalog.confirmDelete} onCancel={catalog.cancelDelete} />
+        <DeleteProduct
+          product={catalog.pendingDelete}
+          busy={catalog.saving}
+          onConfirm={catalog.confirmDelete}
+          onCancel={catalog.cancelDelete}
+        />
       ) : null}
     </main>
   );

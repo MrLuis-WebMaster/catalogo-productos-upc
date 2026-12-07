@@ -21,6 +21,9 @@ export function useCatalog() {
   const [editing, setEditing] = useState<Product | null | undefined>(undefined);
   const [pendingDelete, setPendingDelete] = useState<Product | null>(null);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
   const [role, setRole] = useState<Role | null>(null);
   const form = useForm<ProductDraft>({ defaultValues: emptyProduct });
 
@@ -38,7 +41,9 @@ export function useCatalog() {
       return;
     }
     setRole(session.role(token));
-    refresh().catch((caught) => setError(caught instanceof Error ? caught.message : "No se pudo cargar"));
+    refresh()
+      .catch((caught) => setError(caught instanceof Error ? caught.message : "No se pudo cargar"))
+      .finally(() => setLoading(false));
   }, [router]);
 
   const categoryCode = form.watch("categoryCode");
@@ -50,30 +55,43 @@ export function useCatalog() {
   async function onSave(values: ProductDraft) {
     const now = new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
     const actor = role ?? "";
+    const wasEditing = editing;
+    setSaving(true);
+    setError("");
+    setNotice("");
     try {
-      const rejection = editing
-        ? await updateProduct(httpCatalog, editing, values, products, subOptions, actor, now)
+      const rejection = wasEditing
+        ? await updateProduct(httpCatalog, wasEditing, values, products, subOptions, actor, now)
         : await createProduct(httpCatalog, values, products, subOptions, actor, now);
       if (rejection) {
         form.setError(rejection.field, { message: rejection.message });
         return;
       }
       setEditing(undefined);
+      setNotice(wasEditing ? "Producto actualizado." : "Producto creado.");
       await refresh();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "No se pudo guardar");
+    } finally {
+      setSaving(false);
     }
   }
 
   async function confirmDelete() {
     if (!pendingDelete) return;
+    setSaving(true);
+    setError("");
+    setNotice("");
     try {
       await removeProduct(httpCatalog, pendingDelete.id);
       setPendingDelete(null);
       setSelected(null);
+      setNotice("Producto eliminado.");
       await refresh();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "No se pudo eliminar");
+    } finally {
+      setSaving(false);
     }
   }
 
@@ -85,11 +103,17 @@ export function useCatalog() {
     editing,
     pendingDelete,
     error,
+    notice,
+    loading,
+    saving,
+    role,
     form,
     canMaintain: canMaintainCatalog(role),
     open: setSelected,
     close: () => setSelected(null),
     openCreate: () => {
+      setSelected(null);
+      setNotice("");
       setEditing(null);
       form.reset(emptyProduct);
     },

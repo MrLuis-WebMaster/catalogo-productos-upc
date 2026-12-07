@@ -18,16 +18,15 @@ export function LoginScreen() {
   }
 
   return (
-    <main className="mx-auto flex min-h-full max-w-md flex-col justify-center gap-6 px-4 py-16">
-      <div>
-        <p className="text-sm font-medium text-teal-800">Catálogo UPC</p>
-        <h1 className="text-3xl font-semibold text-slate-900">Iniciar sesión</h1>
-      </div>
+    <main className="mx-auto flex min-h-svh max-w-md flex-col justify-center gap-8 px-4 py-16">
+      <h1 className="text-3xl font-semibold text-[var(--ink)]">Iniciar sesión</h1>
       <form className="flex flex-col gap-4" onSubmit={onSubmit}>
         {signInForm.error ? <Banner>{signInForm.error}</Banner> : null}
-        <Field label="Usuario" name="username" type="email" required />
-        <Field label="Contraseña" name="password" type="password" required />
-        <Button type="submit">Entrar</Button>
+        <Field label="Usuario" name="username" type="email" autoComplete="username" required />
+        <Field label="Contraseña" name="password" type="password" autoComplete="current-password" required />
+        <Button type="submit" className="w-full" disabled={signInForm.pending}>
+          {signInForm.pending ? "Entrando…" : "Entrar"}
+        </Button>
       </form>
     </main>
   );
