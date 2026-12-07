@@ -1,0 +1,6 @@
+# Local Cursor rules and skills. Do not publish them with the repository.
+.cursor/
+
+# Source brief kept on the machine. The repository documents the catalog itself.
+PruebaTecnica_Productos_UPC.pdf
+web/AGENTS.md
