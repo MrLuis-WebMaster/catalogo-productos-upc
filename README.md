@@ -32,6 +32,16 @@ La API escucha en http://localhost:3000 y la web en http://localhost:3001. `GET 
 
 `npm run load` se puede ejecutar de nuevo. No duplica las filas del archivo y escribe un resumen con categorías, subcategorías y productos.
 
+## Pruebas
+
+En `api/`:
+
+```bash
+npm test
+```
+
+Cubren los campos obligatorios del producto, el UPC duplicado, el login y el permiso de escritura del rol.
+
 ## Cuentas
 
 | Usuario | Contraseña | Rol |

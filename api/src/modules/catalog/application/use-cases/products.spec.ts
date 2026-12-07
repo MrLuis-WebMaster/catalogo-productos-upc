@@ -32,10 +32,10 @@ function stores(existing: ProductView[] = []) {
 }
 
 describe("CreateProduct", () => {
-  it("names the missing field", async () => {
+  it.each(["upcCode", "categoryCode", "subCategoryCode"] as const)("names a missing %s", async (field) => {
     const { products, categories } = stores();
-    await expect(new CreateProduct(products, categories).execute({ ...input, upcCode: " " })).rejects.toThrow(
-      "upcCode es obligatorio",
+    await expect(new CreateProduct(products, categories).execute({ ...input, [field]: " " })).rejects.toThrow(
+      `${field} es obligatorio`,
     );
   });
 
