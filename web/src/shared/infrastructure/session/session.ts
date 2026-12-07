@@ -1,3 +1,5 @@
+import { roleFrom, type Role } from "@/shared/domain/role";
+
 const TOKEN = "catalog.token";
 
 export const session = {
@@ -10,12 +12,12 @@ export const session = {
   clear(): void {
     localStorage.removeItem(TOKEN);
   },
-  role(token: string): string {
+  role(token: string): Role | null {
     try {
       const payload = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
-      return String(payload.role ?? "");
+      return roleFrom(String(payload.role ?? ""));
     } catch {
-      return "";
+      return null;
     }
   },
 };

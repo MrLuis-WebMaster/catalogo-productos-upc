@@ -1,4 +1,4 @@
-import { CatalogScreen } from "@/modules/catalog/infrastructure/catalog-screen";
+import { CatalogScreen } from "@/modules/catalog/infrastructure/screens/catalog-screen";
 
 export default function ProductsPage() {
   return <CatalogScreen />;

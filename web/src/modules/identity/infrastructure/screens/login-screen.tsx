@@ -1,31 +1,20 @@
 "use client";
 
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent } from "react";
 import { Banner } from "@/shared/ui/banner";
 import { Button } from "@/shared/ui/button";
 import { Field } from "@/shared/ui/field";
-import { api } from "@/modules/catalog/infrastructure/http";
-import { session } from "@/modules/identity/infrastructure/session";
+import { useSignIn } from "@/modules/identity/infrastructure/hooks/use-sign-in";
 
 export function LoginScreen() {
-  const router = useRouter();
-  const [error, setError] = useState("");
+  const signInForm = useSignIn();
 
-  async function onSubmit(event: FormEvent<HTMLFormElement>) {
+  function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const username = String(form.get("username") ?? "");
     const password = String(form.get("password") ?? "");
-    try {
-      const result = await api<{ accessToken: string }>(
-        `/auth/login?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`,
-      );
-      session.write(result.accessToken);
-      router.push("/products");
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "No se pudo iniciar sesión");
-    }
+    void signInForm.submit(username, password);
   }
 
   return (
@@ -35,7 +24,7 @@ export function LoginScreen() {
         <h1 className="text-3xl font-semibold text-slate-900">Iniciar sesión</h1>
       </div>
       <form className="flex flex-col gap-4" onSubmit={onSubmit}>
-        {error ? <Banner>{error}</Banner> : null}
+        {signInForm.error ? <Banner>{signInForm.error}</Banner> : null}
         <Field label="Usuario" name="username" type="email" required />
         <Field label="Contraseña" name="password" type="password" required />
         <Button type="submit">Entrar</Button>

@@ -1,4 +1,4 @@
-import { session } from "@/modules/identity/infrastructure/session";
+import { session } from "@/shared/infrastructure/session/session";
 
 const base = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000";
 const secret = process.env.NEXT_PUBLIC_JWT_SECRET ?? "";
