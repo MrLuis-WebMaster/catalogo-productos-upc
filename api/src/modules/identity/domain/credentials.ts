@@ -1,0 +1,23 @@
+import { DomainError } from "../../../shared/domain-error";
+
+export type Account = {
+  id: number;
+  email: string;
+  password: string;
+  role: string;
+};
+
+export function assertCanSignIn(account: Account | null, password: string): Account {
+  if (!account) {
+    throw new DomainError("El usuario no existe", "UNAUTHORIZED");
+  }
+  if (account.password !== password) {
+    throw new DomainError("La contraseña es incorrecta", "UNAUTHORIZED");
+  }
+  return account;
+}
+
+export const SEED_ACCOUNTS: Account[] = [
+  { id: 0, email: "admin@prueba.local", password: "Admin123!", role: "admin" },
+  { id: 0, email: "manager@prueba.local", password: "Manager123!", role: "manager" },
+];

@@ -1,0 +1,47 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Category {
+  code          String        @id
+  subcategories Subcategory[]
+}
+
+model Subcategory {
+  categoryCode String
+  code         String
+  category     Category  @relation(fields: [categoryCode], references: [code])
+  products     Product[]
+
+  @@id([categoryCode, code])
+}
+
+model Product {
+  id              Int         @id @default(autoincrement())
+  sourceRow       Int?        @unique
+  sourceId        String
+  upcCode         String
+  upcDescription  String
+  categoryCode    String
+  subCategoryCode String
+  dateAdded       String
+  updatedDate     String
+  addedBy         String
+  modifiedBy      String
+  subcategory     Subcategory @relation(fields: [categoryCode, subCategoryCode], references: [categoryCode, code])
+
+  @@index([upcCode])
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  email    String @unique
+  password String
+  role     String
+}
