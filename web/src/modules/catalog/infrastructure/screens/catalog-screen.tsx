@@ -1,41 +1,74 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { Banner } from "@/shared/ui/banner";
 import { Button } from "@/shared/ui/button";
+import { CatalogChrome } from "@/modules/catalog/infrastructure/components/catalog-chrome";
 import { DeleteProduct } from "@/modules/catalog/infrastructure/components/delete-product";
 import { ProductDetail } from "@/modules/catalog/infrastructure/components/product-detail";
+import { ProductFilters } from "@/modules/catalog/infrastructure/components/product-filters";
 import { ProductForm } from "@/modules/catalog/infrastructure/components/product-form";
+import { ProductPager } from "@/modules/catalog/infrastructure/components/product-pager";
 import { ProductTable } from "@/modules/catalog/infrastructure/components/product-table";
 import { useCatalog } from "@/modules/catalog/infrastructure/hooks/use-catalog";
 
 export function CatalogScreen() {
-  const catalog = useCatalog();
-  const emptyLabel = catalog.error ? "El listado no está disponible." : "No hay productos en el catálogo.";
+  const params = useSearchParams();
+  const catalog = useCatalog({
+    createOnOpen: params.get("nuevo") === "1",
+    search: params.get("buscar") ?? "",
+    categoryCode: params.get("categoria") ?? "",
+  });
+  const list = catalog.list;
+  const emptyLabel = list.error
+    ? "El listado no está disponible."
+    : list.filtering
+      ? "Ningún producto coincide."
+      : "No hay productos en el catálogo.";
+  const note = catalog.role && !catalog.canMaintain ? "Solo consulta" : undefined;
 
   return (
-    <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8" aria-busy={catalog.loading}>
-      <header className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold text-[var(--ink)]">Productos</h1>
-          {catalog.role ? (
-            <p className="mt-1 text-sm text-[var(--ink-soft)]">
-              {catalog.canMaintain ? "Puedes crear, editar y eliminar productos." : "Puedes consultar el catálogo."}
-            </p>
-          ) : null}
+    <CatalogChrome
+      title="Productos"
+      role={catalog.role}
+      note={note}
+      onSignOut={catalog.signOut}
+      action={catalog.canMaintain ? <Button onClick={catalog.openCreate}>Nuevo producto</Button> : null}
+    >
+      <div className="flex min-h-0 flex-1 flex-col gap-3 p-4 md:p-5" aria-busy={list.loading}>
+        {catalog.error ? <Banner>{catalog.error}</Banner> : null}
+        {list.error ? <Banner>{list.error}</Banner> : null}
+        {catalog.notice ? <Banner tone="status">{catalog.notice}</Banner> : null}
+        <ProductFilters
+          search={list.query.search}
+          categoryCode={list.query.categoryCode}
+          subCategoryCode={list.query.subCategoryCode}
+          pageSize={list.query.pageSize}
+          categories={catalog.categories}
+          subOptions={catalog.filterSubs}
+          onSearch={list.setSearch}
+          onCategory={list.setCategory}
+          onSubcategory={list.setSubcategory}
+          onPageSize={list.setPageSize}
+        />
+        <div className="min-h-0 flex-1">
+          <ProductTable
+            products={list.result.items}
+            emptyLabel={list.loading ? "Cargando el listado." : emptyLabel}
+            sortKey={list.query.sortKey}
+            sortDirection={list.query.sortDirection}
+            onSort={list.toggleSort}
+            onOpen={catalog.open}
+          />
         </div>
-        <div className="flex flex-wrap gap-2">
-          {catalog.canMaintain ? <Button onClick={catalog.openCreate}>Nuevo producto</Button> : null}
-          <Button tone="quiet" onClick={catalog.signOut}>
-            Cerrar sesión
-          </Button>
-        </div>
-      </header>
-      {catalog.error ? <Banner>{catalog.error}</Banner> : null}
-      {catalog.notice ? <Banner tone="status">{catalog.notice}</Banner> : null}
-      {catalog.loading ? <Banner tone="status">Cargando productos.</Banner> : null}
-      {catalog.loading ? null : (
-        <ProductTable products={catalog.products} emptyLabel={emptyLabel} onOpen={catalog.open} />
-      )}
+        <ProductPager
+          page={list.result.page}
+          pageCount={list.result.pageCount}
+          total={list.result.total}
+          pageSize={list.result.pageSize}
+          onPage={list.setPage}
+        />
+      </div>
       {catalog.selected ? (
         <ProductDetail
           product={catalog.selected}
@@ -64,6 +97,6 @@ export function CatalogScreen() {
           onCancel={catalog.cancelDelete}
         />
       ) : null}
-    </main>
+    </CatalogChrome>
   );
 }

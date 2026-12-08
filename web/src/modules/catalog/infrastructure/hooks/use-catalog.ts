@@ -1,20 +1,27 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
 import { createProduct } from "@/modules/catalog/application/use-cases/create-product";
 import { loadCatalog } from "@/modules/catalog/application/use-cases/load-catalog";
 import { removeProduct } from "@/modules/catalog/application/use-cases/remove-product";
 import { updateProduct } from "@/modules/catalog/application/use-cases/update-product";
 import { emptyProduct, type Category, type Product, type ProductDraft, type Subcategory } from "@/modules/catalog/domain/product";
 import { httpCatalog } from "@/modules/catalog/infrastructure/adapters/http/catalog-client";
-import { canMaintainCatalog, type Role } from "@/shared/domain/role";
-import { session } from "@/shared/infrastructure/session/session";
+import { useProductQuery } from "@/modules/catalog/infrastructure/hooks/use-product-query";
+import { useSession } from "@/shared/infrastructure/session/use-session";
 
-export function useCatalog() {
-  const router = useRouter();
-  const [products, setProducts] = useState<Product[]>([]);
+function fieldMessage(caught: unknown): { field: "upcCode" | "categoryCode" | "subCategoryCode"; message: string } | null {
+  if (!(caught instanceof Error)) return null;
+  for (const field of ["upcCode", "categoryCode", "subCategoryCode"] as const) {
+    if (caught.message.startsWith(field)) return { field, message: caught.message };
+  }
+  return null;
+}
+
+export function useCatalog(options?: { createOnOpen?: boolean; search?: string; categoryCode?: string }) {
+  const { role, ready, signOut, canMaintain } = useSession();
+  const list = useProductQuery({ search: options?.search, categoryCode: options?.categoryCode });
   const [categories, setCategories] = useState<Category[]>([]);
   const [subs, setSubs] = useState<Subcategory[]>([]);
   const [selected, setSelected] = useState<Product | null>(null);
@@ -24,32 +31,37 @@ export function useCatalog() {
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [role, setRole] = useState<Role | null>(null);
   const form = useForm<ProductDraft>({ defaultValues: emptyProduct });
-
-  async function refresh() {
-    const catalog = await loadCatalog(httpCatalog);
-    setProducts(catalog.products);
-    setCategories(catalog.categories);
-    setSubs(catalog.subcategories);
-  }
+  const opened = useRef(false);
 
   useEffect(() => {
-    const token = session.read();
-    if (!token) {
-      router.replace("/");
-      return;
-    }
-    setRole(session.role(token));
-    refresh()
+    if (!ready) return;
+    loadCatalog(httpCatalog)
+      .then((catalog) => {
+        setCategories(catalog.categories);
+        setSubs(catalog.subcategories);
+      })
       .catch((caught) => setError(caught instanceof Error ? caught.message : "No se pudo cargar"))
       .finally(() => setLoading(false));
-  }, [router]);
+  }, [ready]);
+
+  useEffect(() => {
+    if (!options?.createOnOpen || !canMaintain || opened.current) return;
+    opened.current = true;
+    setSelected(null);
+    setNotice("");
+    setEditing(null);
+    form.reset(emptyProduct);
+  }, [options?.createOnOpen, canMaintain, form]);
 
   const categoryCode = form.watch("categoryCode");
   const subOptions = useMemo(
     () => subs.filter((item) => item.categoryCode === categoryCode),
     [subs, categoryCode],
+  );
+  const filterSubs = useMemo(
+    () => subs.filter((item) => item.categoryCode === list.query.categoryCode),
+    [subs, list.query.categoryCode],
   );
 
   async function onSave(values: ProductDraft) {
@@ -61,16 +73,21 @@ export function useCatalog() {
     setNotice("");
     try {
       const rejection = wasEditing
-        ? await updateProduct(httpCatalog, wasEditing, values, products, subOptions, actor, now)
-        : await createProduct(httpCatalog, values, products, subOptions, actor, now);
+        ? await updateProduct(httpCatalog, wasEditing, values, list.result.items, subOptions, actor, now)
+        : await createProduct(httpCatalog, values, list.result.items, subOptions, actor, now);
       if (rejection) {
         form.setError(rejection.field, { message: rejection.message });
         return;
       }
       setEditing(undefined);
       setNotice(wasEditing ? "Producto actualizado." : "Producto creado.");
-      await refresh();
+      await list.reload();
     } catch (caught) {
+      const named = fieldMessage(caught);
+      if (named) {
+        form.setError(named.field, { message: named.message });
+        return;
+      }
       setError(caught instanceof Error ? caught.message : "No se pudo guardar");
     } finally {
       setSaving(false);
@@ -87,7 +104,7 @@ export function useCatalog() {
       setPendingDelete(null);
       setSelected(null);
       setNotice("Producto eliminado.");
-      await refresh();
+      await list.reload();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "No se pudo eliminar");
     } finally {
@@ -96,9 +113,9 @@ export function useCatalog() {
   }
 
   return {
-    products,
     categories,
     subOptions,
+    filterSubs,
     selected,
     editing,
     pendingDelete,
@@ -108,7 +125,8 @@ export function useCatalog() {
     saving,
     role,
     form,
-    canMaintain: canMaintainCatalog(role),
+    list,
+    canMaintain,
     open: setSelected,
     close: () => setSelected(null),
     openCreate: () => {
@@ -130,9 +148,6 @@ export function useCatalog() {
     cancelDelete: () => setPendingDelete(null),
     onSave,
     confirmDelete,
-    signOut: () => {
-      session.clear();
-      router.replace("/");
-    },
+    signOut,
   };
 }

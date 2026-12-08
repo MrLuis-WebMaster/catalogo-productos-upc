@@ -61,12 +61,9 @@ export function ProductForm({
             </option>
           ))}
         </SelectField>
-        <div className="mt-2 flex flex-wrap gap-2">
+        <div className="mt-2">
           <Button type="submit" disabled={busy}>
             {busy ? "Guardando…" : "Guardar"}
-          </Button>
-          <Button tone="quiet" type="button" onClick={onClose} disabled={busy}>
-            Cancelar
           </Button>
         </div>
       </form>

@@ -15,3 +15,9 @@ export function roleFrom(value: string): Role | null {
 export function canMaintainCatalog(role: Role | null): boolean {
   return role === Role.admin;
 }
+
+export function roleLabel(role: Role | null): string {
+  if (role === Role.admin) return "Admin";
+  if (role === Role.manager) return "Manager";
+  return "";
+}

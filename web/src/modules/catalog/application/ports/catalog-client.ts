@@ -1,7 +1,8 @@
-import type { Category, Product, StampedProduct, Subcategory } from "@/modules/catalog/domain/product";
+import type { ProductListQuery, ProductPage } from "@/modules/catalog/domain/product-page";
+import type { Category, StampedProduct, Subcategory } from "@/modules/catalog/domain/product";
 
 export type CatalogReader = {
-  listProducts(): Promise<Product[]>;
+  queryProducts(query: ProductListQuery): Promise<ProductPage>;
   listCategories(): Promise<Category[]>;
   listSubcategories(categoryCode: string): Promise<Subcategory[]>;
 };
