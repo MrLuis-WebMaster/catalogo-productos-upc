@@ -2,6 +2,8 @@
 
 > Same session as the catalog plan. No subagent per task. No new library. This pass corrects the slice 5 screens. It does not open health, search, or a new flow. It follows `002-extras.md` and does not reuse that number.
 
+**Visual:** Linear's product surface. Inter, near-black canvas, hairline borders, one indigo accent. Dates and times render as `DD mmm YYYY, HH:mm` in Spanish (24 h). An impossible source date such as 30 feb stays in that shape. The stored text is unchanged.
+
 **Goal:** An operator can tell what the catalog is doing, read a product in catalog language, and recover from a dialog with the keyboard. Admin still creates and deletes. Manager still cannot.
 
 **Kept from the spec:** Validation text stays `upcCode es obligatorio`, `upcCode ya existe`, and `subCategoryCode no pertenece a la categoría`. Dates stay the stored text. Roles still go through `canMaintainCatalog`. Screens still do not fetch. A use case still does not import React.
