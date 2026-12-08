@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, UseGuards } from "@nestjs/common";
+import { Body, Controller, Get, Param, ParseIntPipe, Post, Put, Query, UseGuards } from "@nestjs/common";
 import { IsNotEmpty, IsString } from "class-validator";
 import { CreateProduct } from "../../../application/use-cases/create-product";
 import { DeleteProduct } from "../../../application/use-cases/delete-product";
@@ -56,8 +56,16 @@ export class CatalogController {
   ) {}
 
   @Get("products")
-  products() {
-    return this.listProducts.execute();
+  products(
+    @Query("search") search = "",
+    @Query("categoryCode") categoryCode = "",
+    @Query("subCategoryCode") subCategoryCode = "",
+    @Query("sort") sort = "",
+    @Query("direction") direction = "",
+    @Query("page") page = "",
+    @Query("pageSize") pageSize = "",
+  ) {
+    return this.listProducts.execute({ search, categoryCode, subCategoryCode, sort, direction, page, pageSize });
   }
 
   @Get("products/:id/delete")
