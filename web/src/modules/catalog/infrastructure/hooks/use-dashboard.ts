@@ -27,7 +27,6 @@ export function useDashboard() {
   useEffect(() => {
     if (!ready) return;
     let active = true;
-    setLoading(true);
     loadHome()
       .then((home) => {
         if (!active) return;
