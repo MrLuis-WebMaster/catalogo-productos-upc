@@ -11,12 +11,11 @@ export async function updateProduct(
   writer: ProductWriter,
   editing: Product,
   values: ProductDraft,
-  products: Product[],
   subOptions: { code: string }[],
   actor: string,
   now: string,
 ): Promise<DraftRejection | null> {
-  const rejection = checkProductDraft(products, values, subOptions, editing.id);
+  const rejection = checkProductDraft(values, subOptions);
   if (rejection) {
     return rejection;
   }

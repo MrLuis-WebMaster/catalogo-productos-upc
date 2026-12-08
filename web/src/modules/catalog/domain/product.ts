@@ -27,7 +27,7 @@ export type StampedProduct = ProductDraft & {
 export type Category = { code: string };
 export type Subcategory = { code: string; categoryCode: string };
 
-export type DraftRejection = { field: "upcCode" | "subCategoryCode"; message: string };
+export type DraftRejection = { field: "subCategoryCode"; message: string };
 
 export const emptyProduct: ProductDraft = {
   upcCode: "",
@@ -36,23 +36,11 @@ export const emptyProduct: ProductDraft = {
   subCategoryCode: "",
 };
 
-export function hasDuplicateUpc(products: Product[], upcCode: string, editingId?: number): boolean {
-  return products.some((item) => item.upcCode === upcCode && item.id !== editingId);
-}
-
 export function subcategoryBelongs(options: { code: string }[], code: string): boolean {
   return options.some((item) => item.code === code);
 }
 
-export function checkProductDraft(
-  products: Product[],
-  values: ProductDraft,
-  subOptions: { code: string }[],
-  editingId?: number,
-): DraftRejection | null {
-  if (hasDuplicateUpc(products, values.upcCode, editingId)) {
-    return { field: "upcCode", message: "upcCode ya existe" };
-  }
+export function checkProductDraft(values: ProductDraft, subOptions: { code: string }[]): DraftRejection | null {
   if (!subcategoryBelongs(subOptions, values.subCategoryCode)) {
     return { field: "subCategoryCode", message: "subCategoryCode no pertenece a la categoría" };
   }

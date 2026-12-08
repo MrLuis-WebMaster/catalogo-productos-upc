@@ -73,8 +73,8 @@ export function useCatalog(options?: { createOnOpen?: boolean; search?: string; 
     setNotice("");
     try {
       const rejection = wasEditing
-        ? await updateProduct(httpCatalog, wasEditing, values, list.result.items, subOptions, actor, now)
-        : await createProduct(httpCatalog, values, list.result.items, subOptions, actor, now);
+        ? await updateProduct(httpCatalog, wasEditing, values, subOptions, actor, now)
+        : await createProduct(httpCatalog, values, subOptions, actor, now);
       if (rejection) {
         form.setError(rejection.field, { message: rejection.message });
         return;
