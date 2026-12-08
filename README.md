@@ -92,3 +92,5 @@ El token no expira. El cliente envía el secreto de firma. Las contraseñas qued
 - [Cada fila del archivo se conserva](docs/adr/0001-keep-every-source-row.md)
 - [El cliente elige el secreto de firma](docs/adr/0002-client-supplied-signing-secret.md)
 - [El listado responde una página](docs/adr/0003-page-the-product-list.md)
+
+La interfaz del panel está en [DESIGN.md](DESIGN.md).

@@ -1,6 +1,20 @@
 # AI log
 
-Cursor drafted the catalog plan in `planes/001-catalog.md`. The plan keeps one session executing each slice, confirms library APIs with Context7 at implementation time, and does not split tasks across agents.
+Slices, plans, and ADRs run in order and do not skip a number. A prompt exists only when that slice started from one, so prompts stay `001` through `004`.
+
+| Slice | Plan | Prompt |
+|---|---|---|
+| 001 | [planes/001-catalog.md](planes/001-catalog.md) | [prompts/001-execution-plan.md](prompts/001-execution-plan.md) |
+| 002 | [planes/002-extras.md](planes/002-extras.md) | — |
+| 003 | [planes/003-screens.md](planes/003-screens.md) | — |
+| 004 | [planes/004-list.md](planes/004-list.md) | [prompts/002-list.md](prompts/002-list.md) |
+| 005 | [planes/005-admin-shell.md](planes/005-admin-shell.md) | — |
+| 006 | [planes/006-login-ux.md](planes/006-login-ux.md) | [prompts/003-login-reveal.md](prompts/003-login-reveal.md) |
+| 007 | [planes/007-dialog-close.md](planes/007-dialog-close.md) | [prompts/004-dialog-close.md](prompts/004-dialog-close.md) |
+
+ADRs, in order: [0001](../docs/adr/0001-keep-every-source-row.md), [0002](../docs/adr/0002-client-supplied-signing-secret.md), [0003](../docs/adr/0003-page-the-product-list.md). The panel is recorded in [DESIGN.md](../DESIGN.md).
+
+Cursor drafted the catalog plan in `planes/001-catalog.md` from `prompts/001-execution-plan.md`. The plan keeps one session executing each slice, confirms library APIs with Context7 at implementation time, and does not split tasks across agents.
 
 What was kept: the slice order, the two ADRs, and the file map. What was discarded: generating the NestJS and Next.js source inside the plan, because those APIs are checked against current docs when the slice is written.
 
@@ -12,11 +26,11 @@ The catalog screen, its dialogs, and its hook then sat together in `infrastructu
 
 The API catalog then kept every use case and both ports in `application/products.ts`, and left controllers and Prisma stores loose in `infrastructure/`. Putting the adapter directly in `infrastructure/http` or `infrastructure/persistence`, and the use case directly in `application/`, was discarded too: those folders did not show the role. Both apps now keep ports in `application/ports/`, one use case per file in `application/use-cases/`, and adapters in `infrastructure/adapters/http`, `persistence`, `files`, or `tokens`. Screens, components, and hooks stay beside `adapters/`. A use case is not split into command, handler, and result files.
 
-The remaining extras asked for a role permission test and for Compose to call `GET /health`. The required-field and manager-write tests were added, and the API image healthcheck requests that endpoint. Containerizing the whole API was kept because a healthcheck needs a service that is actually serving it. A side container polling the host port was discarded.
+The remaining extras asked for a role permission test and for Compose to call `GET /health`. The required-field and manager-write tests were added, and the API image healthcheck requests that endpoint. Containerizing the whole API was kept because a healthcheck needs a service that is actually serving it. A side container polling the host port was discarded. The plan is `planes/002-extras.md`.
 
-The catalog screens then printed raw field keys, shared one silent empty state, and left dialogs without a name or Escape. That was discarded. Labels, status, and focus now live in the shared kit, and color comes from `web/src/shared/ui/tokens`. Validation sentences and the role check stayed as they were.
+The catalog screens then printed raw field keys, shared one silent empty state, and left dialogs without a name or Escape. That was discarded. Labels, status, and focus now live in the shared kit, and color comes from `web/src/shared/ui/tokens`. Validation sentences and the role check stayed as they were. The plan is `planes/003-screens.md`.
 
-Search, category, sort, and page size stay on `GET /products`. The use case pages the stored rows, including both date texts, and the screen renders that page. A second filter in the browser was discarded. That contract is [ADR 0003](../docs/adr/0003-page-the-product-list.md). The prompt is `prompts/002-list.md`. The project README now states the environment variables, the list query, and the assumptions, which is what the test asks of the delivery.
+Search, category, sort, and page size stay on `GET /products`. The use case pages the stored rows, including both date texts, and the screen renders that page. A second filter in the browser was discarded. That contract is [ADR 0003](../docs/adr/0003-page-the-product-list.md). The plan is `planes/004-list.md`. The prompt is `prompts/002-list.md`. The project README now states the environment variables, the list query, and the assumptions, which is what the test asks of the delivery.
 
 The catalog screens then sat as a single column. That frame was replaced by an admin shell: an indigo rail, a top bar, and a home at `/inicio`. The home counts products, categories, and subcategories from the existing list endpoints and leads with the latest modification. Sales or stock figures were discarded because the catalog does not have them. Context7 did not answer for Next.js `Link` on this pass; the navigation uses the App Router already installed in `web`. The plan is `planes/005-admin-shell.md`.
 

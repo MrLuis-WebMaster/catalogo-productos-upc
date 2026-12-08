@@ -1,6 +1,6 @@
 # Extras implementation plan
 
-> Execution stays in this session. Do not dispatch a subagent per task. This plan covers only what the catalog stories still leave open.
+> Execution stays in this session. Do not dispatch a subagent per task. Follows `001-catalog.md`. This plan covers only what the catalog stories still leave open.
 
 **Goal:** Close the two extras that are still open: role and required-field tests, and a Compose healthcheck that calls `GET /health`.
 

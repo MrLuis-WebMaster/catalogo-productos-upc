@@ -1,6 +1,6 @@
 # Dialog close
 
-> Follows `005-admin-shell.md`.
+> Follows `006-login-ux.md`.
 
 The shared dialog already closed on a click outside the panel and on Escape. It had no X. The product detail added **Cerrar**. The product form and the delete confirmation added **Cancelar**.
 

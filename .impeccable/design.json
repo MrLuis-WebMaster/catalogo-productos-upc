@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-08T01:24:00.000Z",
+  "title": "Design System: Catálogo de productos",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Catalog Canvas",
+        "canonical": "#08090a",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Catalog Ink",
+        "canonical": "#f7f8f8",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#8a8f98",
+        "tonalRamp": ["oklch(15% 0.015 262.4)", "oklch(26.4% 0.015 262.4)", "oklch(37.9% 0.015 262.4)", "oklch(49.3% 0.015 262.4)", "oklch(60.7% 0.015 262.4)", "oklch(72.1% 0.015 262.4)", "oklch(83.6% 0.015 262.4)", "oklch(95% 0.015 262.4)"]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Work Surface",
+        "canonical": "#101113",
+        "tonalRamp": ["oklch(15% 0.004 264.5)", "oklch(26.4% 0.004 264.5)", "oklch(37.9% 0.004 264.5)", "oklch(49.3% 0.004 264.5)", "oklch(60.7% 0.004 264.5)", "oklch(72.1% 0.004 264.5)", "oklch(83.6% 0.004 264.5)", "oklch(95% 0.004 264.5)"]
+      },
+      "surface-hover": {
+        "role": "neutral",
+        "displayName": "Surface Hover",
+        "canonical": "#1a1b1f",
+        "tonalRamp": ["oklch(15% 0.008 274.6)", "oklch(26.4% 0.008 274.6)", "oklch(37.9% 0.008 274.6)", "oklch(49.3% 0.008 274.6)", "oklch(60.7% 0.008 274.6)", "oklch(72.1% 0.008 274.6)", "oklch(83.6% 0.008 274.6)", "oklch(95% 0.008 274.6)"]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Well",
+        "canonical": "#08090a",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(255, 255, 255, 0.08)",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "quiet-hover": {
+        "role": "neutral",
+        "displayName": "Quiet Hover",
+        "canonical": "rgba(255, 255, 255, 0.06)",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "shade": {
+        "role": "neutral",
+        "displayName": "Scrim",
+        "canonical": "rgba(0, 0, 0, 0.64)",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Work Indigo",
+        "canonical": "#5e6ad2",
+        "tonalRamp": ["oklch(15% 0.159 275.2)", "oklch(26.4% 0.159 275.2)", "oklch(37.9% 0.159 275.2)", "oklch(49.3% 0.159 275.2)", "oklch(60.7% 0.159 275.2)", "oklch(72.1% 0.159 275.2)", "oklch(83.6% 0.159 275.2)", "oklch(95% 0.159 275.2)"]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Work Indigo Lift",
+        "canonical": "#717bf0",
+        "tonalRamp": ["oklch(15% 0.173 276.6)", "oklch(26.4% 0.173 276.6)", "oklch(37.9% 0.173 276.6)", "oklch(49.3% 0.173 276.6)", "oklch(60.7% 0.173 276.6)", "oklch(72.1% 0.173 276.6)", "oklch(83.6% 0.173 276.6)", "oklch(95% 0.173 276.6)"]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Accent Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Work Indigo",
+        "canonical": "#5e6ad2",
+        "tonalRamp": ["oklch(15% 0.159 275.2)", "oklch(26.4% 0.159 275.2)", "oklch(37.9% 0.159 275.2)", "oklch(49.3% 0.159 275.2)", "oklch(60.7% 0.159 275.2)", "oklch(72.1% 0.159 275.2)", "oklch(83.6% 0.159 275.2)", "oklch(95% 0.159 275.2)"]
+      },
+      "selection": {
+        "role": "primary",
+        "displayName": "Indigo Selection",
+        "canonical": "rgba(94, 106, 210, 0.45)",
+        "tonalRamp": ["oklch(15% 0.159 275.2)", "oklch(26.4% 0.159 275.2)", "oklch(37.9% 0.159 275.2)", "oklch(49.3% 0.159 275.2)", "oklch(60.7% 0.159 275.2)", "oklch(72.1% 0.159 275.2)", "oklch(83.6% 0.159 275.2)", "oklch(95% 0.159 275.2)"]
+      },
+      "status-soft": {
+        "role": "primary",
+        "displayName": "Status Wash",
+        "canonical": "rgba(94, 106, 210, 0.18)",
+        "tonalRamp": ["oklch(15% 0.159 275.2)", "oklch(26.4% 0.159 275.2)", "oklch(37.9% 0.159 275.2)", "oklch(49.3% 0.159 275.2)", "oklch(60.7% 0.159 275.2)", "oklch(72.1% 0.159 275.2)", "oklch(83.6% 0.159 275.2)", "oklch(95% 0.159 275.2)"]
+      },
+      "status-ink": {
+        "role": "primary",
+        "displayName": "Status Lavender",
+        "canonical": "#c9ccf8",
+        "tonalRamp": ["oklch(15% 0.061 282.0)", "oklch(26.4% 0.061 282.0)", "oklch(37.9% 0.061 282.0)", "oklch(49.3% 0.061 282.0)", "oklch(60.7% 0.061 282.0)", "oklch(72.1% 0.061 282.0)", "oklch(83.6% 0.061 282.0)", "oklch(95% 0.061 282.0)"]
+      },
+      "rail": {
+        "role": "secondary",
+        "displayName": "Committed Indigo",
+        "canonical": "#22275a",
+        "tonalRamp": ["oklch(15% 0.091 275.3)", "oklch(26.4% 0.091 275.3)", "oklch(37.9% 0.091 275.3)", "oklch(49.3% 0.091 275.3)", "oklch(60.7% 0.091 275.3)", "oklch(72.1% 0.091 275.3)", "oklch(83.6% 0.091 275.3)", "oklch(95% 0.091 275.3)"]
+      },
+      "rail-ink": {
+        "role": "secondary",
+        "displayName": "Rail Lavender",
+        "canonical": "#f4f6ff",
+        "tonalRamp": ["oklch(15% 0.012 276.1)", "oklch(26.4% 0.012 276.1)", "oklch(37.9% 0.012 276.1)", "oklch(49.3% 0.012 276.1)", "oklch(60.7% 0.012 276.1)", "oklch(72.1% 0.012 276.1)", "oklch(83.6% 0.012 276.1)", "oklch(95% 0.012 276.1)"]
+      },
+      "rail-soft": {
+        "role": "secondary",
+        "displayName": "Tinted Lavender",
+        "canonical": "#d5d9f7",
+        "tonalRamp": ["oklch(15% 0.041 279.5)", "oklch(26.4% 0.041 279.5)", "oklch(37.9% 0.041 279.5)", "oklch(49.3% 0.041 279.5)", "oklch(60.7% 0.041 279.5)", "oklch(72.1% 0.041 279.5)", "oklch(83.6% 0.041 279.5)", "oklch(95% 0.041 279.5)"]
+      },
+      "rail-line": {
+        "role": "secondary",
+        "displayName": "Rail Hairline",
+        "canonical": "rgba(244, 246, 255, 0.16)",
+        "tonalRamp": ["oklch(15% 0.012 276.1)", "oklch(26.4% 0.012 276.1)", "oklch(37.9% 0.012 276.1)", "oklch(49.3% 0.012 276.1)", "oklch(60.7% 0.012 276.1)", "oklch(72.1% 0.012 276.1)", "oklch(83.6% 0.012 276.1)", "oklch(95% 0.012 276.1)"]
+      },
+      "rail-hover": {
+        "role": "secondary",
+        "displayName": "Rail Hover",
+        "canonical": "rgba(244, 246, 255, 0.08)",
+        "tonalRamp": ["oklch(15% 0.012 276.1)", "oklch(26.4% 0.012 276.1)", "oklch(37.9% 0.012 276.1)", "oklch(49.3% 0.012 276.1)", "oklch(60.7% 0.012 276.1)", "oklch(72.1% 0.012 276.1)", "oklch(83.6% 0.012 276.1)", "oklch(95% 0.012 276.1)"]
+      },
+      "rail-active": {
+        "role": "secondary",
+        "displayName": "Rail Active",
+        "canonical": "rgba(244, 246, 255, 0.14)",
+        "tonalRamp": ["oklch(15% 0.012 276.1)", "oklch(26.4% 0.012 276.1)", "oklch(37.9% 0.012 276.1)", "oklch(49.3% 0.012 276.1)", "oklch(60.7% 0.012 276.1)", "oklch(72.1% 0.012 276.1)", "oklch(83.6% 0.012 276.1)", "oklch(95% 0.012 276.1)"]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger Rose",
+        "canonical": "#ffb4bc",
+        "tonalRamp": ["oklch(15% 0.088 12.1)", "oklch(26.4% 0.088 12.1)", "oklch(37.9% 0.088 12.1)", "oklch(49.3% 0.088 12.1)", "oklch(60.7% 0.088 12.1)", "oklch(72.1% 0.088 12.1)", "oklch(83.6% 0.088 12.1)", "oklch(95% 0.088 12.1)"]
+      },
+      "danger-fill": {
+        "role": "tertiary",
+        "displayName": "Danger Fill",
+        "canonical": "#9f1239",
+        "tonalRamp": ["oklch(15% 0.171 13.7)", "oklch(26.4% 0.171 13.7)", "oklch(37.9% 0.171 13.7)", "oklch(49.3% 0.171 13.7)", "oklch(60.7% 0.171 13.7)", "oklch(72.1% 0.171 13.7)", "oklch(83.6% 0.171 13.7)", "oklch(95% 0.171 13.7)"]
+      },
+      "danger-fill-hover": {
+        "role": "tertiary",
+        "displayName": "Danger Fill Hover",
+        "canonical": "#881337",
+        "tonalRamp": ["oklch(15% 0.150 10.3)", "oklch(26.4% 0.150 10.3)", "oklch(37.9% 0.150 10.3)", "oklch(49.3% 0.150 10.3)", "oklch(60.7% 0.150 10.3)", "oklch(72.1% 0.150 10.3)", "oklch(83.6% 0.150 10.3)", "oklch(95% 0.150 10.3)"]
+      },
+      "danger-ink": {
+        "role": "tertiary",
+        "displayName": "Danger Ink",
+        "canonical": "#ffffff",
+        "tonalRamp": ["oklch(15% 0.000 0.0)", "oklch(26.4% 0.000 0.0)", "oklch(37.9% 0.000 0.0)", "oklch(49.3% 0.000 0.0)", "oklch(60.7% 0.000 0.0)", "oklch(72.1% 0.000 0.0)", "oklch(83.6% 0.000 0.0)", "oklch(95% 0.000 0.0)"]
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Danger Wash",
+        "canonical": "rgba(159, 18, 57, 0.32)",
+        "tonalRamp": ["oklch(15% 0.171 13.7)", "oklch(26.4% 0.171 13.7)", "oklch(37.9% 0.171 13.7)", "oklch(49.3% 0.171 13.7)", "oklch(60.7% 0.171 13.7)", "oklch(72.1% 0.171 13.7)", "oklch(83.6% 0.171 13.7)", "oklch(95% 0.171 13.7)"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The slip description, and the empty-catalog line." },
+      "headline": { "displayName": "Headline", "purpose": "The rail name. Dialog titles use this size and weight at tracking -0.02em." },
+      "title": { "displayName": "Title", "purpose": "The bar title and the home section headings." },
+      "body": { "displayName": "Body", "purpose": "Working text, fields, banners, and table cells. Controls use this size at weight 500." },
+      "label": { "displayName": "Label", "purpose": "The role, the narrow-screen note, detail labels, and column headers." }
+    },
+    "shadows": [
+      {
+        "name": "dialog",
+        "value": "0 24px 48px -24px rgba(0, 0, 0, 0.72)",
+        "purpose": "The dialog panel. Resting surfaces have no shadow."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rail-drawer",
+        "value": "transform 200ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The rail drawer below 48rem. prefers-reduced-motion removes the transition."
+      },
+      {
+        "name": "catalog-rise",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Dialog entrance from opacity 0 and 8px down. prefers-reduced-motion shows the dialog in place."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "40rem" },
+      { "name": "md", "value": "48rem" },
+      { "name": "lg", "value": "64rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The write action and the sign-in submit. Work indigo, 2rem tall.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Nuevo producto</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; height: 2rem; padding: 0 0.75rem; border: none; border-radius: 0.375rem; background: var(--accent, #5e6ad2); color: var(--accent-ink, #ffffff); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: -0.011em; cursor: pointer; } .ds-btn-primary:hover { background: var(--accent-hover, #717bf0); } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus, #5e6ad2); } .ds-btn-primary:disabled { cursor: not-allowed; opacity: 0.5; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "A secondary action on the surface, edged with the hairline.",
+      "html": "<button class=\"ds-btn-quiet\" type=\"button\">Anterior</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; height: 2rem; padding: 0 0.75rem; border: none; border-radius: 0.375rem; background: var(--surface, #101113); color: var(--ink, #f7f8f8); box-shadow: 0 0 0 1px var(--line, rgba(255, 255, 255, 0.08)); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: -0.011em; cursor: pointer; } .ds-btn-quiet:hover { background: var(--quiet-hover, rgba(255, 255, 255, 0.06)); } .ds-btn-quiet:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--line, rgba(255, 255, 255, 0.08)), 0 0 0 2px var(--focus, #5e6ad2); } .ds-btn-quiet:disabled { cursor: not-allowed; opacity: 0.5; }"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "The destructive action. Danger fill, white label.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Eliminar</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; justify-content: center; height: 2rem; padding: 0 0.75rem; border: none; border-radius: 0.375rem; background: var(--danger-fill, #9f1239); color: var(--danger-ink, #ffffff); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 500; letter-spacing: -0.011em; cursor: pointer; } .ds-btn-danger:hover { background: var(--danger-fill-hover, #881337); } .ds-btn-danger:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus, #5e6ad2); } .ds-btn-danger:disabled { cursor: not-allowed; opacity: 0.5; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A labeled text field. The well is the canvas color inside a surface.",
+      "html": "<label class=\"ds-field\"><span>Usuario</span><input class=\"ds-field-control\" type=\"text\" placeholder=\"usuario@prueba.local\" /></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.375rem; color: var(--ink-soft, #8a8f98); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 400; letter-spacing: -0.011em; } .ds-field-control { height: 2.25rem; width: 100%; padding: 0 0.75rem; border: 1px solid var(--line, rgba(255, 255, 255, 0.08)); border-radius: 0.375rem; background: var(--field, #08090a); color: var(--ink, #f7f8f8); font: inherit; } .ds-field-control::placeholder { color: var(--ink-soft, #8a8f98); } .ds-field-control:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus, #5e6ad2); } .ds-field-control[aria-invalid=\"true\"] { border-color: var(--danger, #ffb4bc); } .ds-field-control:disabled { cursor: not-allowed; opacity: 0.5; }"
+    },
+    {
+      "name": "Error Banner",
+      "kind": "custom",
+      "refersTo": "banner-error",
+      "description": "An error announcement. Danger wash and danger rose text.",
+      "html": "<p class=\"ds-banner-error\" role=\"alert\">Escribe el usuario.</p>",
+      "css": ".ds-banner-error { margin: 0; border-radius: 0.375rem; padding: 0.5rem 0.75rem; background: var(--danger-soft, rgba(159, 18, 57, 0.32)); color: var(--danger, #ffb4bc); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 400; letter-spacing: -0.011em; }"
+    },
+    {
+      "name": "Status Banner",
+      "kind": "custom",
+      "refersTo": "banner-status",
+      "description": "A status report. Indigo wash and status lavender text.",
+      "html": "<p class=\"ds-banner-status\" role=\"status\">Producto creado.</p>",
+      "css": ".ds-banner-status { margin: 0; border-radius: 0.375rem; padding: 0.5rem 0.75rem; background: var(--status-soft, rgba(94, 106, 210, 0.18)); color: var(--status-ink, #c9ccf8); font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 400; letter-spacing: -0.011em; }"
+    },
+    {
+      "name": "Rail",
+      "kind": "nav",
+      "refersTo": "rail",
+      "description": "The signed-in rail. Committed indigo, lavender text, Inicio and Productos, role and sign-out at the foot.",
+      "html": "<aside class=\"ds-rail\"><p class=\"ds-rail-name\">Catálogo</p><nav class=\"ds-rail-nav\" aria-label=\"Secciones\"><a class=\"ds-rail-link is-current\" href=\"#\" aria-current=\"page\">Inicio</a><a class=\"ds-rail-link\" href=\"#\">Productos</a></nav><div class=\"ds-rail-foot\"><p class=\"ds-rail-role\">Admin</p><button class=\"ds-rail-out\" type=\"button\">Cerrar sesión</button></div></aside>",
+      "css": ".ds-rail { display: flex; flex-direction: column; width: 15.5rem; min-height: 22rem; background: var(--rail, #22275a); color: var(--rail-ink, #f4f6ff); font-family: Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.011em; } .ds-rail-name { margin: 0; padding: 1.25rem 1rem 0.5rem; font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.03em; } .ds-rail-nav { display: flex; flex-direction: column; gap: 0.25rem; padding: 0 0.5rem; } .ds-rail-link { display: flex; align-items: center; padding: 0.5rem 0.625rem; border-radius: 0.375rem; color: var(--rail-soft, #d5d9f7); font-size: 13px; font-weight: 500; text-decoration: none; } .ds-rail-link.is-current { background: var(--rail-active, rgba(244, 246, 255, 0.14)); color: var(--rail-ink, #f4f6ff); } .ds-rail-link:not(.is-current):hover { background: var(--rail-hover, rgba(244, 246, 255, 0.08)); color: var(--rail-ink, #f4f6ff); } .ds-rail-link:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--rail-ink, #f4f6ff); } .ds-rail-foot { margin-top: auto; border-top: 1px solid var(--rail-line, rgba(244, 246, 255, 0.16)); padding: 0.75rem; } .ds-rail-role { margin: 0; padding: 0 0.375rem; font-size: 12px; font-weight: 400; color: var(--rail-soft, #d5d9f7); } .ds-rail-out { display: flex; align-items: center; width: 100%; height: 2rem; margin-top: 0.25rem; padding: 0 0.375rem; border: none; border-radius: 0.375rem; background: transparent; color: var(--rail-soft, #d5d9f7); font-family: inherit; font-size: 13px; font-weight: 500; letter-spacing: -0.011em; text-align: left; cursor: pointer; } .ds-rail-out:hover { background: var(--rail-hover, rgba(244, 246, 255, 0.08)); color: var(--rail-ink, #f4f6ff); } .ds-rail-out:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--rail-ink, #f4f6ff); }"
+    },
+    {
+      "name": "Vale",
+      "kind": "card",
+      "refersTo": "vale",
+      "description": "The receiving slip. Large description, tabular UPC, category codes, who modified it, then the catalog tally.",
+      "html": "<article class=\"ds-vale\"><a class=\"ds-vale-title\" href=\"#\">Aceite vegetal 900 ml</a><p class=\"ds-vale-upc\">7750123456789</p><p class=\"ds-vale-codes\">ABAR · ACEI</p><p class=\"ds-vale-meta\">12 mar 2026 · Modificado por admin</p><p class=\"ds-vale-totals\">128 productos<span> · </span>14 categorías<span> · </span>46 subcategorías</p></article>",
+      "css": ".ds-vale { max-width: 36rem; border: 1px solid var(--line, rgba(255, 255, 255, 0.08)); border-radius: 0.75rem; background: var(--surface, #101113); padding: 1.25rem; font-family: Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.011em; } .ds-vale-title { color: var(--ink, #f7f8f8); font-size: 1.65rem; font-weight: 500; line-height: 1.25; letter-spacing: -0.03em; text-decoration: none; text-underline-offset: 0.18em; } .ds-vale-title:hover { text-decoration: underline; } .ds-vale-title:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus, #5e6ad2); } .ds-vale-upc { margin: 0.5rem 0 0; color: var(--ink-soft, #8a8f98); font-size: 15px; font-weight: 400; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; } .ds-vale-codes { margin: 1rem 0 0; color: var(--ink, #f7f8f8); font-size: 13px; } .ds-vale-meta { margin: 0.25rem 0 0; color: var(--ink-soft, #8a8f98); font-size: 13px; } .ds-vale-totals { margin: 1.5rem 0 0; border-top: 1px solid var(--line, rgba(255, 255, 255, 0.08)); padding-top: 1rem; color: var(--ink, #f7f8f8); font-size: 13px; font-variant-numeric: tabular-nums; } .ds-vale-totals span { color: var(--ink-soft, #8a8f98); }"
+    },
+    {
+      "name": "Dialog",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "The only lifted surface. A hairline panel over the scrim, with the 180ms rise.",
+      "html": "<div class=\"ds-dialog\" role=\"dialog\" aria-label=\"Eliminar producto\"><h2 class=\"ds-dialog-title\">Eliminar producto</h2><p class=\"ds-dialog-copy\">¿Eliminar este producto (7750123456789)?</p></div>",
+      "css": "@keyframes ds-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } } .ds-dialog { width: min(100%, 28rem); border: 1px solid var(--line, rgba(255, 255, 255, 0.08)); border-radius: 0.75rem; background: var(--surface, #101113); padding: 1.25rem; box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.72); animation: ds-rise 180ms cubic-bezier(0.16, 1, 0.3, 1); font-family: Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.011em; } .ds-dialog-title { margin: 0; color: var(--ink, #f7f8f8); font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: -0.02em; } .ds-dialog-copy { margin: 0.75rem 0 0; color: var(--ink, #f7f8f8); font-size: 13px; } @media (prefers-reduced-motion: reduce) { .ds-dialog { animation: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "El vale de recepción",
+    "overview": "The catalog is a dark operating panel. The signature is the receiving slip: the latest change, with the description set large, the UPC in tabular figures, the category codes, and the person who modified it. The slip sits on the canvas and the surface. The rail beside it is a committed indigo field, and its text is lavender tinted by that same indigo.\n\nInter is the only work face. The density is operational: a short bar, controls 2rem high, and working text at 13px. The rail carries the name Catálogo, the links Inicio and Productos, and, at the foot, the role and Cerrar sesión. The bar names the section. When the role maintains the catalog, the write action sits at the far end of the bar. Below 48rem the rail becomes a drawer. The interface is in Spanish, and there is no logo.\n\nDepth is a tone step. The canvas rises to the surface across a white hairline, and resting surfaces stay flat. The dialog is the only shadow. The home opens on the slip. A row of equal metric cards is a confirmed rejection.",
+    "keyCharacteristics": [
+      "Committed indigo rail with lavender text, and a canvas work area with a raised surface",
+      "Inter, from the 1.65rem slip to 15px titles, 13px working text, and 12px meta",
+      "Flat surfaces, hairline borders, and a single dialog shadow",
+      "0.375rem controls and 0.75rem panels",
+      "Tabular figures on UPC codes, counts, and dates",
+      "A drawer rail below 48rem, and a write action only for the maintaining role"
+    ],
+    "rules": [
+      {
+        "name": "The Committed Rail Rule",
+        "body": "The rail is one solid indigo field. Its text, hairline, hover, and active wash are tints of the rail lavender.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Accent Rule",
+        "body": "Work indigo is the only accent. It colors primary actions, the canvas focus ring, the caret, text selection, and the category measure.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Face Rule",
+        "body": "Inter is the only typeface. The fallback stack is ui-sans-serif, system-ui, sans-serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Code Rule",
+        "body": "UPC codes, counts, and catalog dates use tabular figures. On the slip the UPC is 15px, in the soft ink, with 0.04em tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rail and Bar Rule",
+        "body": "The signed-in rail is 15.5rem and full height. The bar is at least 3.5rem, names the section, and holds the write action at the far end. That action is absent unless the role maintains the catalog. Below 48rem the rail is a drawer on the shade scrim.",
+        "section": "layout"
+      },
+      {
+        "name": "The Vale First Rule",
+        "body": "The home opens with one receiving slip. Catalog size is a single tally under the slip: products, categories, and subcategories.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Work Rule",
+        "body": "Canvas and surface sit flat. Depth is the tone step plus the hairline. The dialog is the only shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Radius Steps Rule",
+        "body": "Controls, fields, banners, and rail links use 0.375rem. The product table uses 0.5rem. Panels, the slip, lists, and the dialog use 0.75rem.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** paint the signed-in rail at 15.5rem in the committed indigo, with rail lavender for text and the rail hairline at the foot.",
+      "**Do** keep working groups on the surface, on the canvas, with the white hairline as the edge.",
+      "**Do** set UPC codes, counts, and catalog dates in tabular figures.",
+      "**Do** use a 2px focus ring: work indigo on the canvas, rail lavender on the rail.",
+      "**Do** show Nuevo producto at the far end of the bar only when the role maintains the catalog, and show the note Solo consulta for the manager."
+    ],
+    "donts": [
+      "**Don't** open a screen with a row of equal metric cards. Size belongs on the tally under the slip.",
+      "**Don't** set rail text in the canvas ink. The rail uses its lavender.",
+      "**Don't** add a second typeface, a second accent, or a shadow on a resting surface.",
+      "**Don't** put write actions in the rail. The rail holds navigation, the role, and sign-out.",
+      "**Don't** treat the sign-in column width, its 1.125rem name, or its 22px heading as the shell measure."
+    ]
+  }
+}
