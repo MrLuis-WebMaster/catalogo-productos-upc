@@ -73,7 +73,7 @@ export function AppShell({
             </Link>
           ))}
         </nav>
-        <div className="mt-auto border-t border-[var(--rail-line)] px-3 pb-12 pt-3">
+        <div className="mt-auto border-t border-[var(--rail-line)] px-3 py-3">
           {roleLabel ? <p className="px-1.5 text-[12px] text-[var(--rail-soft)]">{roleLabel}</p> : null}
           <button
             type="button"
